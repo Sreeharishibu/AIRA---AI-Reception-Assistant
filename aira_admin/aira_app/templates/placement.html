@@ -1,0 +1,156 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Placement Summary - AIRA</title>
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/aira-dark.css' %}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="ai-orb"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h1>AIRA</h1>
+                    <p>AI Reception Assistant</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'userhome' %}" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Back to Chat
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+
+        <div class="page-card">
+            <div class="page-header">
+                <div class="page-title">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Placement Summary</span>
+                </div>
+                <a href="{% url 'userhome' %}" class="back-link">
+                    <i class="fas fa-comments"></i> Ask AIRA
+                </a>
+            </div>
+
+            <div class="summary-grid">
+                <div class="summary-card">
+                    <h4>Total Offers</h4>
+                    <div class="summary-value">{{ summary.total_offers|default:"0" }}</div>
+                    <p>Offers received by graduating students this year.</p>
+                </div>
+
+                <div class="summary-card">
+                    <h4>Highest Package</h4>
+                    <div class="summary-value">{{ summary.highest_package|default:"N/A" }}</div>
+                    <p>Offered by leading campus recruiters.</p>
+                </div>
+
+                <div class="summary-card">
+                    <h4>Average Package</h4>
+                    <div class="summary-value">{{ summary.average_package|default:"N/A" }}</div>
+                    <p>Across all placed students.</p>
+                </div>
+
+                <div class="summary-card">
+                    <h4>Top Recruiters</h4>
+                    <p style="color: var(--text-main); font-weight: 500;">{{ summary.top_recruiters|default:"Updating soon..." }}</p>
+                </div>
+            </div>
+
+            {% if placement_images %}
+            <div class="gallery-card">
+                <div class="gallery-header">
+                    <i class="fas fa-images"></i>
+                    <h3>Placement Highlights</h3>
+                </div>
+
+                <div class="slider-container">
+                    <div class="slider-wrapper">
+                        {% for img in placement_images %}
+                        <div class="slide {% if forloop.first %}active{% endif %}">
+                            <img src="{{ img.image.url }}" alt="{{ img.title|default:'Placement image' }}">
+                            {% if img.title %}
+                            <div class="slide-caption">{{ img.title }}</div>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                    <button class="slide-btn prev" type="button" onclick="changeSlide(-1)">&#10094;</button>
+                    <button class="slide-btn next" type="button" onclick="changeSlide(1)">&#10095;</button>
+                </div>
+
+                <div class="dots">
+                    {% for img in placement_images %}
+                    <span class="dot {% if forloop.first %}active{% endif %}" onclick="goToSlide({{ forloop.counter0 }})"></span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% else %}
+            <p class="no-images">No placement images have been uploaded yet.</p>
+            {% endif %}
+
+            <p class="note">
+                For detailed branch-wise placement statistics or past year records, please contact the Placement Cell
+                or ask AIRA in the chat: <em>"Show detailed placement statistics."</em>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        let slides = [];
+        let dots = [];
+        let autoSlideInterval = null;
+
+        document.addEventListener('DOMContentLoaded', function () {
+            slides = document.querySelectorAll('.slide');
+            dots = document.querySelectorAll('.dot');
+            if (slides.length > 0) {
+                showSlide(0);
+                startAutoSlide();
+            }
+        });
+
+        function showSlide(n) {
+            if (!slides.length) return;
+            const total = slides.length;
+            currentSlide = (n + total) % total;
+            slides.forEach((slide, index) => slide.classList.toggle('active', index === currentSlide));
+            dots.forEach((dot, index) => dot.classList.toggle('active', index === currentSlide));
+        }
+
+        function changeSlide(delta) {
+            showSlide(currentSlide + delta);
+            restartAutoSlide();
+        }
+
+        function goToSlide(index) {
+            showSlide(index);
+            restartAutoSlide();
+        }
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(() => showSlide(currentSlide + 1), 3500);
+        }
+
+        function restartAutoSlide() {
+            clearInterval(autoSlideInterval);
+            startAutoSlide();
+        }
+    </script>
+    <script src="{% static 'js/particles.js' %}"></script>
+</body>
+</html>

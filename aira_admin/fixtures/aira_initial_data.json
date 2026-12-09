@@ -1,0 +1,513 @@
+[
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 10,
+  "fields": {
+   "query": "who are you",
+   "response": "I'm Aira, your college assistant, Iam here to help you"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 12,
+  "fields": {
+   "query": "Tell me about yourself, who is aira, what is aira, what can aira do,",
+   "response": "Aira is an AI-powered voice assistant receptionist of MBITS college designed as a smart and interactive front-desk system. Acts like a human receptionist."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 13,
+  "fields": {
+   "query": "tell me about mar baselious  institute of technology and science (mbits) college,collage,  tell about this college, tell about this institution,",
+   "response": "MBITS Engineering College, a premier institution started in 2009, that is committed to providing quality education to students who are passionate about pursuing a career in engineering. We take pride in the fact that we are accredited by the National Board of Accreditation (NBA) and National Assessment and Accreditation Council (NAAC), an autonomous body established by the University Grants Commission (UGC) of India to assess and accredit institutions of higher education in the country."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 14,
+  "fields": {
+   "query": "which are the programs offered, courses offered, available courses, list of courses",
+   "response": "Btech \r\nMCA\r\nBCA\r\nMBA\r\nPolyTechnic"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 15,
+  "fields": {
+   "query": "Courses offered in btech, available courses in btech, specialization in btech,",
+   "response": "Btech in Computer Science & Engineering and specialization in AI & DS, \r\nBtech in Civil Engineering, \r\nBtech in Mechanical Engineering, \r\nBtech in Electrical & Electronics Engineering, \r\nBtech in Electronics & Communication Engineering"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 16,
+  "fields": {
+   "query": "Name of the principal, who is the principal of mbits collage, who is thomas george",
+   "response": "Dr. Thomas George is the principal of mbits college"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 17,
+  "fields": {
+   "query": "who is the project guide of this project, who is the project guide of aira",
+   "response": "The project guide of AIRA is Assistant Professor Minnu Elizabeth Ittan"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 18,
+  "fields": {
+   "query": "who is the faculty incharge of project , who is the project head",
+   "response": "Dr. Suji Prameela , Professor Boniya Jose, Professor Mintu Thomas"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 19,
+  "fields": {
+   "query": "Who is the head of the department (hod) of computer science and engineering (cse)",
+   "response": "Professor Boniya Jose"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 20,
+  "fields": {
+   "query": "Who is the head of the department (hod) of Data Science (ds)",
+   "response": "Professor Anju Raveendran"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 21,
+  "fields": {
+   "query": "Who is the head of the department (hod) of civil engineering (ce)",
+   "response": "Professor Manju George"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 22,
+  "fields": {
+   "query": "Who is the head of the department (hod) of Mechanical Engineering (mech)",
+   "response": "Professor Nitheesh ELdho"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 23,
+  "fields": {
+   "query": "Who is the head of the department (hod) of Electrical and electronics engineering (ec)",
+   "response": "Professor Sherin Thomas"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 24,
+  "fields": {
+   "query": "Who is the head of the department (hod) of Electrical and electronics engineering (eee)",
+   "response": "Professor Arun Eldho Elias"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 25,
+  "fields": {
+   "query": "What are the clubs available here, which are the clube functioning in mbits, clubs in mbits",
+   "response": "IEDC, IEEE, FOSS CLUB, NSS, NCC, Music club, Dance club and many other dept wise clubs are functioning here"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 26,
+  "fields": {
+   "query": "what is the vision of college( mbits), aim of mbits college",
+   "response": "To nurture a positive campus culture and equip the younger generation to take our nation forward."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 27,
+  "fields": {
+   "query": "what is the mission of mbits college,",
+   "response": "To provide graduate level technical education in the existing or conventional branches, as well as in the newly emerging fields. \r\nTo build up a centre of technical excellence for post-graduate studies and research in all fields of human endeavour. \r\nTo help the youth of rural agricultural background to change with times, and join the mainstream of industrial growth and information technology. \r\nTo impart ethical values of our Indian tradition to the future generation."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 28,
+  "fields": {
+   "query": "tell about iedc, what is iedc",
+   "response": "The Innovation and Entrepreneurship Development Centre (IEDC) at MBITS (Mar Baselios Institute of Technology and Science) is an initiative that was established in 2016 with the aim of fostering and promoting entrepreneurial activities among students. The IEDC MBITS program is designed to provide students with the necessary skills, knowledge, and resources to become successful leaders and entrepreneurs."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 29,
+  "fields": {
+   "query": "How are you?, how r u, how are u",
+   "response": "All good, what about you ?"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 30,
+  "fields": {
+   "query": "where is the cafeteria",
+   "response": "You can reach out to the cafetria by taking a left and move towards the stair and use the down step"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 31,
+  "fields": {
+   "query": "where is the principal office, where is the principal room, directions , direction, reach",
+   "response": "The principal office is just next when you take a left turn"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 32,
+  "fields": {
+   "query": "where is the secretary office,where is the secretary room, directions , direction, reach",
+   "response": "The secretary office is the first room when you take a right turn"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 33,
+  "fields": {
+   "query": "Where is the apj hall , where is the apj hall is located, location, direction, reach",
+   "response": "Take a right turn and move towards the lift and the hall is just near the lift"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 34,
+  "fields": {
+   "query": "where is the computer center (cc lab ) is located, direction to the cc lab (computer center), reach",
+   "response": "Take a left turn and move towards the stair and take a right and reach out the first room"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 35,
+  "fields": {
+   "query": "where is the lift, direction, location of lift, reach",
+   "response": "Take a right turn and move towards the stair and look for lift in right"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 36,
+  "fields": {
+   "query": "where is the administrative office, reach, office, directions, location, where i can pay my fees, where is the accounts, where is the ao room, where i can pay my bus fees, where i can get my concession card, where i can get a temporary id card( temp) , where to submit documents for admission, where to get a duplicate hall ticket, where to pay the fine, where to get my fees structure, where to know about my scholarships,",
+   "response": "Take a left turn and move towards the stair and access the first room in the left side"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 37,
+  "fields": {
+   "query": "how to pay the fees,",
+   "response": "Either you can reach out the admission cell or use ET Lab for it"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 38,
+  "fields": {
+   "query": "where is the admission cell is located, how i can get my admission, how to go to admission cell, reach",
+   "response": "Take a left turn and move forward and until u find the admission cell"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 39,
+  "fields": {
+   "query": "where is the toilet for disabled persons",
+   "response": "Take a right turn and move forward and it is just before the lift"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 40,
+  "fields": {
+   "query": "Where is the sick room, directions, reach, location",
+   "response": "Take a right turn and move forward and look for the room behind the stair near badminton court"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 41,
+  "fields": {
+   "query": "where is the badminton court, reach, location, directions",
+   "response": "Take a right turn and move forwards the stair and it is just behind it"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 42,
+  "fields": {
+   "query": "why should i choose mbits, why should i choose this college",
+   "response": "MBITS Engineering College, a premier institution started in 2009, that is committed to providing quality education to students who are passionate about pursuing a career in engineering. We take pride in the fact that we are accredited by the National Board of Accreditation (NBA) and National Assessment and Accreditation Council (NAAC), an autonomous body established by the University Grants Commission (UGC) of India to assess and accredit institutions of higher education in the country."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 43,
+  "fields": {
+   "query": "tell about the computer science and engineering department",
+   "response": "The computer science and engineering department offers programs that integrate both computer science and engineering principles. These programs typically provide students with a broad range of skills and knowledge in both fields, allowing them to design, develop, and maintain complex computer systems and software. Students may have the opportunity to specialize in a particular area of interest such as cyber security, artificial intelligence, machine learning, robotics, or data science."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 44,
+  "fields": {
+   "query": "tell about the electrical and electronics engineering department (eee)",
+   "response": "Students are exposed to the frontier technologies and to the industries directly and through the students’ chapters of professional bodies like IEI, IEEE etc\r\n\r\nWe always strive to provide a hand on experience to students by incorporating state-of-the-art machinery and equipment in the lab. The department also has a dedicated R&D wing for the development renewable energy based Electric Vehicles (EVs). The retrofitted solar powered car project received special appreciation from Dr. S Somanath , Chairman, Indian Space Research Organization (ISRO). The other student’s projects were EV with swappable battery, EV with vehicle to vehicle charging and a grid power sharing based EV."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 45,
+  "fields": {
+   "query": "Tell about the mechanical engineering department (me)",
+   "response": "The department offers a four-year Bachelor of Technology (B.Tech) program in Mechanical Engineering, which is approved by the All India Council for Technical Education (AICTE) and affiliated to the APJ Abdul Kalam Technological University. The program is designed to equip students with a strong foundation in core mechanical engineering subjects such as thermodynamics, mechanics, materials science, and manufacturing processes, along with advanced topics like robotics, mechatronics, and computational fluid dynamics."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 46,
+  "fields": {
+   "query": "Tell about the electronics and communication engineering department (ec)",
+   "response": "The department’s modern infrastructure includes well-designed laboratories and lecture halls equipped with state-of-the-art equipment, organized workstations, and robust safety measures. Specialized labs, such as the Industry-Supported Laboratory, sponsored by He-Man Auto Robo Park with technical partnership from NeST Digital, are equipped with advanced tools, including the SEMATIC STEP 7 BASIC V18 and the MPLAB ICD 5 In-Circuit Debugger, which enable real-time debugging of Microchip DSC and MCU devices."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 47,
+  "fields": {
+   "query": "Tell about the civil engineering department(ce) of mbits college",
+   "response": "The department has state of the art laboratories with vast area, machinery, equipment and other facilities. In addition to high quality teaching and instruction, the department offers technical consultancy services also. Testing facilities are provided for different construction materials in our laboratories. The department has a separate library with more than 200 books and a large number of journals essential and useful to both teachers and students."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 48,
+  "fields": {
+   "query": "tell about the master in computer applications department",
+   "response": "The Department of Computer Applications is established at MBITS with the Master of Computer Application (MCA) program in August 2023.  The department aims at inculcating advanced knowledge and practical skills in students in the field of computer science and information technology. Well qualified and experienced faculty members and technical staff members are assets of our department. Students are being trained to improve their technical skills as well as soft skills which enable them to become industry-ready professionals. Students are encouraged to participate in various technical and extra-curricular programs conducted within and outside college. Smart classrooms and laboratory facilities are highly equipped with licensed software."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 49,
+  "fields": {
+   "query": "tell about the master in bussiness administration",
+   "response": "The Department of Business Administration at MBITS established its Master of Business Administration (MBA) program with the aim of providing students with the advanced managerial and leadership skills necessary for today’s dynamic business environment. Launched in September 2024, the department focuses on producing industry-ready professionals equipped with both theoretical knowledge and practical expertise. The MBA program at MBITS offers a comprehensive curriculum that covers various areas of business management, including finance, marketing, human resources, operations, and entrepreneurship."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 50,
+  "fields": {
+   "query": "which are the pg( post graduation) courses is avilable here, list of post graduation (pg) courses",
+   "response": "M. Tech in Mechanical Engineering, M.Tech in Civil Engineering, MBA, MCA"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 51,
+  "fields": {
+   "query": "which are the main recruting companies here, recruters, main companies coming for placement",
+   "response": "UST Global, EY, Experion, Infosys, IBM, Litmuz7, Image Infosystems, Speridian, TCS, Accenture, Wipro are the main recruters"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 52,
+  "fields": {
+   "query": "tell about the diploma courses avilable here, poly technic courses",
+   "response": "Diploma in Civil, Mechanical, Ekectrical and Electronics , Automobile Engineering"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 53,
+  "fields": {
+   "query": "NATIONAL BOARD OF ACCREDITATION (NBA)",
+   "response": "The purpose of the accreditation by NATIONAL BOARD OF ACCREDITATION (NBA) is to promote and recognize excellence in technical education. The B.Tech programs in Electronics & Communication Engineering and Computer Science & Engineering are accredited by NBA for the period from July 1, 2024 to June 30, 2027."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 54,
+  "fields": {
+   "query": "NATIONAL ASSESSMENT AND ACCREDITATION COUNCIL (NAAC)",
+   "response": "The NATIONAL ASSESSMENT AND ACCREDITATION COUNCIL (NAAC) has been set up to facilitate the volunteering institutions to assess their performance vis-a-vis set parameters through introspection and a process that provides space for participation of the institution.\r\n\r\nMBITS is accredited by NAAC on February 14, 2020 with a CGPA of 2.78 on four point scale at B++ grade valid up to February 13, 2025"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 55,
+  "fields": {
+   "query": "Tell about the hostel facilities( boys hostel, girls hostel)",
+   "response": "The rooms may accommodate 2 students or 4 students. There is one common prayer space, recreation space and one office room in ground floor. Study areas are provided in each floor. To involve in group studies, the students can make use of the study hall. Quality purified water is provided to the students using water purifier. Wi-Fi connectivity is available in the hostel. 24 hours security service is provided for the hostel. The students can relax themselves by involving in indoor or outdoor games during their leisure time. For relaxation and news gathering, the students can make use of television which is available within the Mess hall."
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 56,
+  "fields": {
+   "query": "Where is the fountain, Fountain, how i can reach the fountain, where i can see the fountain",
+   "response": "it is just front of the entrence"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 58,
+  "fields": {
+   "query": "College location, where is mbits located",
+   "response": "Nellimattom,Kothamangalam"
+  }
+ },
+ {
+  "model": "aira_app.chatbotquery",
+  "pk": 59,
+  "fields": {
+   "query": "hi",
+   "response": "hai all"
+  }
+ },
+ {
+  "model": "aira_app.inventoryitem",
+  "pk": 1,
+  "fields": {
+   "name": "Note book",
+   "category": "STATIONERY",
+   "quantity": 105,
+   "location": "Store",
+   "notes": "",
+   "updated_at": "2025-12-10 05:34:11.580030"
+  }
+ },
+ {
+  "model": "aira_app.inventoryitem",
+  "pk": 3,
+  "fields": {
+   "name": "techno tip pen",
+   "category": "STATIONERY",
+   "quantity": 200,
+   "location": "mbits store",
+   "notes": "",
+   "updated_at": "2026-02-27 09:56:25.496448"
+  }
+ },
+ {
+  "model": "aira_app.placementsummary",
+  "pk": 1,
+  "fields": {
+   "total_offers": 15,
+   "highest_package": "₹5 LPA",
+   "average_package": "₹3 LPA",
+   "top_recruiters": "UST Global, EY, Experion, Infosys, IBM, Litmuz7, Image Infosystems, Speridian, TCS, Accenture, Wipro",
+   "updated_at": "2025-12-30 14:20:11.397592"
+  }
+ },
+ {
+  "model": "aira_app.detailimage",
+  "pk": 32,
+  "fields": {
+   "title": "Admission For Lateral Entry",
+   "category": "ANNOUNCEMENT",
+   "image": "announcements/2026-05-09_20.38.51.jpg",
+   "uploaded_at": "2026-05-09 20:40:03.006136"
+  }
+ },
+ {
+  "model": "aira_app.detailimage",
+  "pk": 33,
+  "fields": {
+   "title": "Admission Open For Mtech",
+   "category": "ANNOUNCEMENT",
+   "image": "announcements/2026-05-09_20.38.57.jpg",
+   "uploaded_at": "2026-05-09 20:40:26.706937"
+  }
+ },
+ {
+  "model": "aira_app.detailimage",
+  "pk": 34,
+  "fields": {
+   "title": "Placement at EY",
+   "category": "PLACEMENT",
+   "image": "placements/2026-05-09_20.39.03.jpg",
+   "uploaded_at": "2026-05-09 20:40:53.173759"
+  }
+ },
+ {
+  "model": "aira_app.detailimage",
+  "pk": 36,
+  "fields": {
+   "title": "Placement at Tcs",
+   "category": "PLACEMENT",
+   "image": "placements/2026-05-09_20.39.12.jpg",
+   "uploaded_at": "2026-05-09 20:41:36.837034"
+  }
+ },
+ {
+  "model": "aira_app.detailimage",
+  "pk": 37,
+  "fields": {
+   "title": "Placement at Experion",
+   "category": "PLACEMENT",
+   "image": "placements/2026-05-09_20.39.07.jpg",
+   "uploaded_at": "2026-05-09 20:42:36.389607"
+  }
+ },
+ {
+  "model": "aira_app.collegedocument",
+  "pk": 2,
+  "fields": {
+   "title": "GT Module 2",
+   "pdf_file": "pdfs/GT_MODULE_2.pdf",
+   "extracted_text": "",
+   "uploaded_at": "2026-05-17 14:15:37.062367",
+   "status": "pending",
+   "chunk_count": 0,
+   "status_message": "",
+   "file_hash": "339ccab95c427e3aec35d9453af9c5015b1a88f0609bcc38474aa700ecb8a232"
+  }
+ },
+ {
+  "model": "aira_app.collegedocument",
+  "pk": 4,
+  "fields": {
+   "title": "AIRA Mini Project Final Report",
+   "pdf_file": "pdfs/MINI_PROJECT_FINAL_REPORT.pdf",
+   "extracted_text": "",
+   "uploaded_at": "2026-05-17 14:17:11.114249",
+   "status": "pending",
+   "chunk_count": 0,
+   "status_message": "",
+   "file_hash": "f20f6b9e99a64b661d266cb7dfbe1850861e232b5ec59c7dce12d52a5b39a359"
+  }
+ },
+ {
+  "model": "aira_app.collegedocument",
+  "pk": 16,
+  "fields": {
+   "title": "Second Review Presentation",
+   "pdf_file": "pdfs/SECOND_REVIEW.pdf",
+   "extracted_text": "",
+   "uploaded_at": "2026-05-17 14:20:31.946874",
+   "status": "pending",
+   "chunk_count": 0,
+   "status_message": "",
+   "file_hash": "f68ce22161fb4fd5b141987e1273cf774a2b7a0a511943de628e6709aedac284"
+  }
+ }
+]

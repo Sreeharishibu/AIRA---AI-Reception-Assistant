@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Query - AIRA Admin</title>
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/aira-dark.css' %}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="ai-orb"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h1>AIRA</h1>
+                    <p>AI Reception Assistant — Admin Dashboard</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Admin Home
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+
+        <a href="{% url 'query_list' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Query List
+        </a>
+
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Edit Query</h2>
+                <p>Update the query-response pair in the chatbot knowledge base</p>
+            </div>
+
+            <div class="query-info">
+                Editing Query ID: <span class="query-id">#{{ query_obj.id }}</span>
+            </div>
+
+            {% if error_message %}
+            <div class="alert-error">
+                <i class="fas fa-exclamation-circle"></i>
+                <span>{{ error_message }}</span>
+            </div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="query">Query</label>
+                    <input type="text" id="query" name="query" value="{{ query_obj.query }}" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="response">Response</label>
+                    <textarea id="response" name="response" required>{{ query_obj.response }}</textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Update Query
+                    </button>
+                    <a href="{% url 'query_list' %}" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{% static 'js/particles.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Query Management - AIRA Admin</title>
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <script src="{% static 'vendor/sweetalert2/sweetalert2.all.min.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'css/aira-dark.css' %}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="ai-orb"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h1>AIRA</h1>
+                    <p>AI Reception Assistant — Admin Dashboard</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Admin Home
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+
+        <div class="page-header">
+            <div class="page-title">
+                <i class="fas fa-comments"></i>
+                <span>Query Management</span>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'add_query' %}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add New Query
+                </a>
+                <a href="{% url 'bulk_upload_queries' %}" class="btn btn-secondary">
+                    <i class="fas fa-file-excel"></i> Bulk Upload
+                </a>
+                <a href="{% url 'inventory_view' %}" class="btn btn-secondary">
+                    <i class="fas fa-boxes"></i> Inventory
+                </a>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <form method="get" class="search-bar">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input
+                        type="text"
+                        name="search"
+                        class="search-input"
+                        placeholder="Search queries or responses..."
+                        value="{{ search|default_if_none:'' }}"
+                    >
+                    <button type="submit" class="btn btn-small">Search</button>
+                </div>
+
+                {% if search %}
+                <a href="{% url 'query_list' %}" class="clear-search">Clear (show all)</a>
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Query</th>
+                        <th>Response</th>
+                        <th class="actions-cell">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for q in queries %}
+                    <tr>
+                        <td>#{{ q.id }}</td>
+                        <td class="query-cell">{{ q.query }}</td>
+                        <td class="response-cell">{{ q.response }}</td>
+                        <td class="actions-cell">
+                            <div class="action-buttons">
+                                <a href="{% url 'edit_query' q.id %}" class="edit-btn">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <button type="button" class="delete-btn" onclick="deleteQuery({{ q.id }})">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4">
+                            <div class="empty-state">
+                                <i class="fas fa-inbox"></i>
+                                <p>No queries found.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function deleteQuery(queryId) {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Delete this query?',
+                    text: "You won't be able to revert this action.",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#f43f5e',
+                    cancelButtonColor: '#38bdf8',
+                    confirmButtonText: 'Yes, delete it',
+                    cancelButtonText: 'Cancel'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = `/delete_query/${queryId}/`;
+                    }
+                });
+            } else if (confirm('Are you sure you want to delete this query?')) {
+                window.location.href = `/delete_query/${queryId}/`;
+            }
+        }
+    </script>
+    <script src="{% static 'js/particles.js' %}"></script>
+</body>
+</html>

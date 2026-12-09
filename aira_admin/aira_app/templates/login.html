@@ -1,0 +1,88 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in - AIRA</title>
+    <link rel="icon" href="{% static 'img/aira-logo.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'css/aira-dark.css' %}">
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+<body class="login-page">
+    <div class="particles" id="particles"></div>
+    <div class="ai-orb"></div>
+
+    <main class="auth-shell">
+        <section class="auth-brand" aria-label="About AIRA">
+            <img class="auth-logo" src="{% static 'img/aira-logo.svg' %}" alt="AIRA assistant logo" width="112" height="112">
+            <h1>AIRA</h1>
+            <p class="auth-tagline">AI College Reception Assistant</p>
+            <ul class="auth-points">
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
+                    <span>Answers from college records first</span>
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h6"/></svg>
+                    <span>Then searches uploaded PDF documents</span>
+                </li>
+                <li>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+                    <span>Voice and text, in four languages</span>
+                </li>
+            </ul>
+        </section>
+
+        <section class="auth-panel">
+            <form class="auth-form" method="post" autocomplete="on">
+                {% csrf_token %}
+                <h2>Sign in</h2>
+                <p class="auth-sub">Enter your username and password to continue.</p>
+
+                {% if error %}
+                <div class="auth-error" role="alert">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5h.01"/></svg>
+                    <span>{{ error }}</span>
+                </div>
+                {% endif %}
+
+                <label class="field" for="username">
+                    <span class="field-label">Username</span>
+                    <span class="field-box">
+                        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                        <input type="text" id="username" name="username" value="{{ username|default:'' }}" placeholder="Enter your username" required autofocus autocomplete="username">
+                    </span>
+                </label>
+
+                <label class="field" for="password">
+                    <span class="field-label">Password</span>
+                    <span class="field-box">
+                        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                        <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+                        <button type="button" class="reveal-btn" id="revealBtn" aria-label="Show password" aria-pressed="false">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                        </button>
+                    </span>
+                </label>
+
+                <button type="submit" class="auth-submit">Sign in</button>
+            </form>
+        </section>
+    </main>
+
+    <script src="{% static 'js/particles.js' %}"></script>
+    <script>
+        (function () {
+            var btn = document.getElementById('revealBtn');
+            var input = document.getElementById('password');
+            btn.addEventListener('click', function () {
+                var show = input.type === 'password';
+                input.type = show ? 'text' : 'password';
+                btn.setAttribute('aria-pressed', show ? 'true' : 'false');
+                btn.setAttribute('aria-label', show ? 'Hide password' : 'Show password');
+            });
+        })();
+    </script>
+</body>
+</html>

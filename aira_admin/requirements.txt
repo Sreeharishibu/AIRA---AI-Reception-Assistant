@@ -1,0 +1,10 @@
+# AIRA - tested with Python 3.12, Django 5.2, MariaDB 10.11 (MySQL-compatible) and ChromaDB 1.5
+Django>=5.2,<6.0
+PyMySQL>=1.1            # MySQL driver (pure Python)
+cryptography>=42        # required by PyMySQL for MySQL 8 logins (caching_sha2_password)
+chromadb>=1.0,<2.0      # vector database for PDF knowledge (includes the MiniLM embedding model runtime)
+pypdf>=4.0              # PDF text extraction
+openpyxl>=3.1           # Excel: query log, bulk upload
+gTTS>=2.5               # optional server-side speech
+python-dotenv>=1.0      # reads the .env file
+django-sslserver>=0.22  # optional: `runsslserver` for HTTPS (microphone on LAN)

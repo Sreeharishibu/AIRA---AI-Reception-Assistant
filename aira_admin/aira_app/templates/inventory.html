@@ -1,0 +1,151 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory - AIRA Admin</title>
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <script src="{% static 'vendor/sweetalert2/sweetalert2.all.min.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'css/aira-dark.css' %}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="ai-orb"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h1>AIRA</h1>
+                    <p>AI Reception Assistant — Admin Dashboard</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Admin Home
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+
+        <div class="page-header">
+            <div class="page-title">
+                <i class="fas fa-boxes"></i>
+                <span>Inventory Management</span>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'add_inventory' %}" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Add New Item
+                </a>
+                <a href="{% url 'bulk_upload_inventory' %}" class="btn btn-secondary">
+                    <i class="fas fa-file-excel"></i> Bulk Upload
+                </a>
+                <a href="{% url 'query_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-comments"></i> Queries
+                </a>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <form method="get" class="search-bar">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input
+                        type="text"
+                        name="search"
+                        class="search-input"
+                        placeholder="Search items by name, category, location or notes..."
+                        value="{{ search|default_if_none:'' }}"
+                    >
+                    <button type="submit" class="btn btn-small">
+                        <i class="fas fa-search"></i> Search
+                    </button>
+                </div>
+
+                {% if search %}
+                <a href="{% url 'inventory_view' %}" class="clear-search">Clear (show all)</a>
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Item</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Location</th>
+                        <th>Notes</th>
+                        <th class="actions-cell">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in items %}
+                    <tr>
+                        <td>#{{ item.id }}</td>
+                        <td class="name-cell">{{ item.name }}</td>
+                        <td><span class="badge">{{ item.get_category_display }}</span></td>
+                        <td style="font-weight: 700; color: var(--accent-cyan);">{{ item.quantity }}</td>
+                        <td>{{ item.location|default:"—" }}</td>
+                        <td class="notes-cell">{{ item.notes|default:"—" }}</td>
+                        <td class="actions-cell">
+                            <div class="action-buttons">
+                                <a href="{% url 'edit_inventory' item.id %}" class="edit-btn">
+                                    <i class="fas fa-edit"></i> Edit
+                                </a>
+                                <button type="button" class="delete-btn" onclick="deleteInventory({{ item.id }})">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">
+                            <div class="empty-state">
+                                <i class="fas fa-box-open"></i>
+                                <p>No inventory items found.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        function deleteInventory(itemId) {
+            const urlTemplate = "{% url 'delete_inventory' 0 %}";
+            const url = urlTemplate.replace("0", itemId);
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Delete this item?',
+                    text: "This action cannot be undone.",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#f43f5e',
+                    cancelButtonColor: '#38bdf8',
+                    confirmButtonText: 'Yes, delete',
+                    cancelButtonText: 'Cancel'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = url;
+                    }
+                });
+            } else if (confirm('Delete this item?')) {
+                window.location.href = url;
+            }
+        }
+    </script>
+    <script src="{% static 'js/particles.js' %}"></script>
+</body>
+</html>

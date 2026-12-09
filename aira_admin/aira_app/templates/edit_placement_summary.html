@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Placement Summary - AIRA Admin</title>
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <script src="{% static 'vendor/sweetalert2/sweetalert2.all.min.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'css/aira-dark.css' %}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="ai-orb"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h1>AIRA</h1>
+                    <p>AI Reception Assistant — Admin Dashboard</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Admin Home
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+
+        <a href="{% url 'add_details' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Display Content
+        </a>
+
+        <div class="form-container">
+            <div class="form-header">
+                <h2><i class="fas fa-briefcase" style="color: var(--accent-cyan); margin-right: 10px;"></i>Edit Placement Summary</h2>
+                <p>Update campus placement figures displayed to students and used by AIRA</p>
+            </div>
+
+            {% if updated %}
+            <div class="alert-success">
+                <i class="fas fa-check-circle"></i>
+                <span>Placement summary updated successfully!</span>
+            </div>
+            {% endif %}
+
+            <form method="POST" id="placementForm">
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <label for="total_offers">Total Offers</label>
+                    <input type="number" id="total_offers" name="total_offers" min="0"
+                           value="{{ summary.total_offers }}" required
+                           placeholder="Enter total number of offers">
+                </div>
+
+                <div class="form-row">
+                    <label for="highest_package">Highest Package</label>
+                    <input type="text" id="highest_package" name="highest_package"
+                           value="{{ summary.highest_package }}" required
+                           placeholder="e.g., ₹25 LPA">
+                </div>
+
+                <div class="form-row">
+                    <label for="average_package">Average Package</label>
+                    <input type="text" id="average_package" name="average_package"
+                           value="{{ summary.average_package }}" required
+                           placeholder="e.g., ₹8.5 LPA">
+                </div>
+
+                <div class="form-row">
+                    <label for="top_recruiters">Top Recruiters</label>
+                    <textarea id="top_recruiters" name="top_recruiters" required
+                              placeholder="Enter comma-separated list of top recruiters">{{ summary.top_recruiters }}</textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                    <a href="{% url 'home' %}" class="btn btn-secondary">
+                        <i class="fas fa-home"></i> Back to Home
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        {% if updated %}
+        document.addEventListener('DOMContentLoaded', function () {
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Success!',
+                    text: 'Placement summary updated successfully!',
+                    icon: 'success',
+                    confirmButtonColor: '#06b6d4'
+                });
+            }
+        });
+        {% endif %}
+
+        document.getElementById('placementForm').addEventListener('submit', function (e) {
+            const totalOffers = document.getElementById('total_offers').value;
+            const highestPackage = document.getElementById('highest_package').value.trim();
+            const averagePackage = document.getElementById('average_package').value.trim();
+            const topRecruiters = document.getElementById('top_recruiters').value.trim();
+
+            if (!totalOffers || !highestPackage || !averagePackage || !topRecruiters) {
+                e.preventDefault();
+                if (typeof Swal !== 'undefined') {
+                    Swal.fire({
+                        title: 'Missing Fields',
+                        text: 'Please fill in all required fields.',
+                        icon: 'warning',
+                        confirmButtonColor: '#06b6d4'
+                    });
+                } else {
+                    alert('Please fill in all required fields.');
+                }
+            }
+        });
+    </script>
+    <script src="{% static 'js/particles.js' %}"></script>
+</body>
+</html>

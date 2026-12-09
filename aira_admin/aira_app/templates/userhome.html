@@ -1,0 +1,554 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIRA - AI Reception Assistant</title>
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'vendor/simple-keyboard/index.css' %}">
+    <link rel="stylesheet" href="{% static 'css/aira-dark.css' %}">
+</head>
+<body>
+    <!-- Video Overlay (hidden by default) -->
+    <div class="video-overlay" id="videoOverlay">
+        <button class="close-video-btn" id="closeVideoBtn" type="button" title="Close video">
+            <i class="fas fa-times"></i>
+        </button>
+        <h3 class="video-title">AIRA — Your College Assistant</h3>
+        <div class="video-container">
+            <video class="video-player" id="displayVideo" controls>
+                <source src="{% static 'video/Displayvideo.mp4' %}" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+    </div>
+
+    <!-- Inactivity notice -->
+    <div class="inactivity-notice" id="inactivityNotice">
+        <i class="fas fa-play-circle" style="margin-right: 8px; color: var(--accent-cyan);"></i>
+        Playing information video due to inactivity
+    </div>
+
+    <div class="particles" id="particles"></div>
+    <div class="ai-orb"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h1>AIRA</h1>
+                    <p>AI Reception Assistant</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                {% if is_admin %}
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    <i class="fas fa-shield-alt"></i> Admin Console
+                </a>
+                {% endif %}
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+
+        <div class="welcome-section">
+            <div class="badge badge-success" style="margin-bottom: 14px;">
+                <i class="fas fa-circle-notch fa-spin"></i> System Online // Assistant Active
+            </div>
+            <h2 style="font-size: 2.2rem; margin-bottom: 8px;">Welcome to AIRA</h2>
+            <p style="max-width: 600px;">Ask about courses, admissions, campus facilities, placements, inventory, or college documents in your preferred language.</p>
+        </div>
+
+        <div class="info-panels">
+            <div class="info-panel">
+                <a href="{% url 'announcements' %}" class="quick-btn">
+                    <i class="fas fa-bullhorn"></i>
+                    <span>Announcements</span>
+                </a>
+            </div>
+            <div class="info-panel">
+                <a href="{% url 'placement' %}" class="quick-btn">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Placement Summary</span>
+                </a>
+            </div>
+            <div class="info-panel">
+                <a href="{% url 'inventory_details' %}" class="quick-btn">
+                    <i class="fas fa-boxes"></i>
+                    <span>Inventory</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="chat-interface">
+            <div class="input-container">
+                <div style="text-align: center;">
+                    <div class="input-label">Ask Your Question</div>
+                    <div class="input-subtitle">
+                        Type your question, use the virtual keyboard, or click the mic button to speak.
+                    </div>
+                </div>
+
+                <form id="queryForm" method="POST" action="{% url 'userhome' %}">
+                    {% csrf_token %}
+                    <div class="text-input-container">
+                        <select id="langSelect" name="lang" title="Select Language">
+                            <option value="en">English</option>
+                            <option value="hi">Hindi (हिन्दी)</option>
+                            <option value="ml">Malayalam (മലയാളം)</option>
+                            <option value="ta">Tamil (தமிழ்)</option>
+                        </select>
+                        <input
+                            type="text"
+                            class="text-input"
+                            name="user_query"
+                            id="userQuery"
+                            placeholder="Enter your question here..."
+                            autocomplete="off"
+                        >
+                        <button type="button" class="audio-btn" id="kbdBtn" title="Toggle Virtual Keyboard">
+                            <i class="fas fa-keyboard"></i>
+                        </button>
+                        <button type="button" class="audio-btn" id="audioBtn" title="Voice Input">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                        <button type="button" class="send-btn" id="sendBtn">
+                            <i class="fas fa-paper-plane"></i>
+                            <span>Send</span>
+                        </button>
+                    </div>
+
+                    <div id="keyboardContainer" style="display: none; margin-top: 15px;">
+                        <div class="simple-keyboard"></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        {% if answer %}
+        <div class="response-box" id="responseBox">
+            <h3>
+                <span><i class="fas fa-robot" style="margin-right: 8px;"></i>AIRA's Answer</span>
+                {% if answer_source == 'rag' or answer_source == 'ollama' %}
+                <span class="source-badge gemini"><i class="fas fa-bolt"></i> ChromaDB + Groq RAG</span>
+                {% elif answer_source == 'db' %}
+                <span class="source-badge db"><i class="fas fa-database"></i> Database Knowledge Base</span>
+                {% endif %}
+            </h3>
+            <p id="answerText">{{ answer }}</p>
+
+            {% if user_query %}
+            <div class="suggestions">
+                <strong>You asked:</strong>
+                <p style="margin-top: 4px; color: var(--text-main);">{{ user_query }}</p>
+            </div>
+            {% endif %}
+
+            {% if tts_url %}
+            <div class="tts-controls">
+                <audio id="answerAudio" src="{{ tts_url }}" autoplay></audio>
+                <button type="button" class="tts-btn" onclick="document.getElementById('answerAudio').play()">
+                    <i class="fas fa-volume-up"></i> Replay
+                </button>
+                <button type="button" class="tts-btn-stop" onclick="const a=document.getElementById('answerAudio'); a.pause(); a.currentTime=0;">
+                    <i class="fas fa-stop"></i> Stop
+                </button>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
+        <!-- AJAX loading & response box -->
+        <div class="ai-thinking-container" id="aiThinking">
+            <div class="ai-thinking-orb-small"></div>
+            <span>AIRA is thinking...</span>
+        </div>
+
+        <div class="response-box" id="ajaxResponseBox" style="display: none;">
+            <h3 id="ajaxResponseTitle">
+                <span><i class="fas fa-robot" style="margin-right: 8px;"></i>AIRA's Answer</span>
+                <span class="source-badge gemini" id="geminiBadge" style="display: none;">
+                    <i class="fas fa-bolt"></i> ChromaDB + Groq RAG
+                </span>
+                <span class="source-badge db" id="dbBadge" style="display: none;">
+                    <i class="fas fa-database"></i> Database Knowledge Base
+                </span>
+            </h3>
+            <p id="ajaxAnswerText"></p>
+            <div class="suggestions" id="ajaxQueryLabel" style="display: none;">
+                <strong>You asked:</strong>
+                <p id="ajaxQueryText" style="margin-top: 4px; color: var(--text-main);"></p>
+            </div>
+
+            <div class="tts-controls" id="ajaxTtsControls" style="display: none;">
+                <audio id="ajaxAnswerAudio" src=""></audio>
+                <button type="button" class="tts-btn" onclick="if(window.playAjaxAudio) window.playAjaxAudio()">
+                    <i class="fas fa-volume-up"></i> Replay
+                </button>
+                <button type="button" class="tts-btn-stop" onclick="if(window.stopAjaxAudio) window.stopAjaxAudio()">
+                    <i class="fas fa-stop"></i> Stop
+                </button>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <p>Press the microphone button for voice input or type your question in the box above.</p>
+        </div>
+    </div>
+
+    <script>
+        let inactivityTimer;
+        let inactivityNoticeTimer;
+        const INACTIVITY_TIME = 60000;
+        const NOTICE_TIME = 2000;
+
+        const videoOverlay = document.getElementById('videoOverlay');
+        const displayVideo = document.getElementById('displayVideo');
+        const closeVideoBtn = document.getElementById('closeVideoBtn');
+        const inactivityNotice = document.getElementById('inactivityNotice');
+        const audioBtn = document.getElementById('audioBtn');
+        const textInput = document.getElementById('userQuery');
+        const sendBtn = document.getElementById('sendBtn');
+        const langSelect = document.getElementById('langSelect');
+
+        const ajaxResponseBox = document.getElementById('ajaxResponseBox');
+        const ajaxAnswerText = document.getElementById('ajaxAnswerText');
+        const ajaxQueryLabel = document.getElementById('ajaxQueryLabel');
+        const ajaxQueryText = document.getElementById('ajaxQueryText');
+        const geminiBadge = document.getElementById('geminiBadge');
+        const dbBadge = document.getElementById('dbBadge');
+        const aiThinking = document.getElementById('aiThinking');
+
+        let typeWriterTimeout = null;
+        function typeWriter(element, text, speed = 16) {
+            if (typeWriterTimeout) clearTimeout(typeWriterTimeout);
+            element.textContent = '';
+            let i = 0;
+            function type() {
+                if (i < text.length) {
+                    element.textContent += text.charAt(i);
+                    i++;
+                    typeWriterTimeout = setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        function resetInactivityTimer() {
+            clearTimeout(inactivityTimer);
+            clearTimeout(inactivityNoticeTimer);
+            inactivityNotice.style.display = 'none';
+            inactivityTimer = setTimeout(showInactivityNotice, INACTIVITY_TIME - NOTICE_TIME);
+        }
+
+        function handleActivity() {
+            if (videoOverlay.style.display === 'flex') {
+                hideVideo();
+            }
+            resetInactivityTimer();
+        }
+
+        ['mousemove', 'mousedown', 'click', 'scroll', 'keypress', 'touchstart', 'touchend'].forEach(event => {
+            document.addEventListener(event, handleActivity, true);
+        });
+
+        function showInactivityNotice() {
+            inactivityNotice.style.display = 'block';
+            inactivityNoticeTimer = setTimeout(showVideo, NOTICE_TIME);
+        }
+
+        function showVideo() {
+            displayVideo.pause();
+            displayVideo.currentTime = 0;
+            videoOverlay.style.display = 'flex';
+            displayVideo.play().catch(e => console.log("Video autoplay blocked:", e));
+            inactivityNotice.style.display = 'none';
+        }
+
+        function hideVideo() {
+            videoOverlay.style.display = 'none';
+            displayVideo.pause();
+            displayVideo.currentTime = 0;
+        }
+
+        closeVideoBtn.addEventListener('click', hideVideo);
+        videoOverlay.addEventListener('click', function (e) {
+            if (e.target === videoOverlay) hideVideo();
+        });
+
+        resetInactivityTimer();
+
+        // Speech Recognition (mapped to selected language)
+        const speechLangMap = { en: 'en-IN', hi: 'hi-IN', ml: 'ml-IN', ta: 'ta-IN' };
+        let recognition;
+        let isListening = false;
+
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechRecognition();
+            recognition.lang = speechLangMap[langSelect.value] || 'en-IN';
+            recognition.continuous = false;
+            recognition.interimResults = false;
+
+            recognition.onstart = () => {
+                isListening = true;
+                setMicButtonRecordingState(true);
+                resetInactivityTimer();
+            };
+
+            recognition.onend = () => {
+                isListening = false;
+                setMicButtonRecordingState(false);
+            };
+
+            recognition.onerror = () => {
+                isListening = false;
+                setMicButtonRecordingState(false);
+            };
+
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                textInput.value = transcript;
+                setTimeout(() => submitQueryIfNotEmpty(), 400);
+            };
+        }
+
+        langSelect.addEventListener('change', () => {
+            if (recognition) {
+                recognition.lang = speechLangMap[langSelect.value] || 'en-IN';
+            }
+        });
+
+        audioBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            if (!recognition) {
+                alert("Speech recognition is not supported in this browser. Please use Chrome or Edge.");
+                return;
+            }
+            if (!isListening) {
+                recognition.lang = speechLangMap[langSelect.value] || 'en-IN';
+                try {
+                    recognition.start();
+                } catch (err) {
+                    console.log("Recognition already started");
+                }
+            } else {
+                recognition.stop();
+            }
+        });
+
+        function setMicButtonRecordingState(recording) {
+            const icon = audioBtn.querySelector('i');
+            if (recording) {
+                icon.className = 'fas fa-microphone-slash';
+                audioBtn.classList.add('recording');
+            } else {
+                icon.className = 'fas fa-microphone';
+                audioBtn.classList.remove('recording');
+            }
+        }
+
+        textInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                submitQueryIfNotEmpty();
+            }
+        });
+
+        sendBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            submitQueryIfNotEmpty();
+        });
+
+        function submitQueryIfNotEmpty() {
+            const query = textInput.value.trim();
+            if (!query) return;
+
+            resetInactivityTimer();
+            const serverBox = document.getElementById('responseBox');
+            if (serverBox) serverBox.style.display = 'none';
+
+            ajaxResponseBox.style.display = 'none';
+            aiThinking.style.display = 'flex';
+
+            const csrfToken = document.querySelector('[name=csrfmiddlewaretoken]').value;
+            const selectedLang = langSelect.value;
+
+            fetch('{% url "ask_gemini" %}', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': csrfToken,
+                },
+                body: JSON.stringify({ query: query, lang: selectedLang }),
+            })
+            .then(r => r.json())
+            .then(data => {
+                aiThinking.style.display = 'none';
+
+                const responseText = data.answer || 'No answer received.';
+                typeWriter(ajaxAnswerText, responseText, 16);
+
+                ajaxQueryLabel.style.display = 'block';
+                ajaxQueryText.textContent = query;
+
+                geminiBadge.style.display = (data.source === 'rag' || data.source === 'ollama') ? 'inline-flex' : 'none';
+                dbBadge.style.display = data.source === 'db' ? 'inline-flex' : 'none';
+
+                ajaxResponseBox.style.display = 'block';
+                setTimeout(() => {
+                    ajaxResponseBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, 100);
+
+                const ajaxTtsControls = document.getElementById('ajaxTtsControls');
+                const ajaxAnswerAudio = document.getElementById('ajaxAnswerAudio');
+
+                if (data.tts_url) {
+                    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                    ajaxAnswerAudio.src = data.tts_url;
+                    ajaxAnswerAudio.play().catch(() => {});
+                    ajaxTtsControls.style.display = 'flex';
+                    window.playAjaxAudio = function () { ajaxAnswerAudio.currentTime = 0; ajaxAnswerAudio.play(); };
+                    window.stopAjaxAudio = function () { ajaxAnswerAudio.pause(); ajaxAnswerAudio.currentTime = 0; };
+                } else if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const cleanText = responseText.replace(/[*_`#]/g, '');
+                    const msg = new SpeechSynthesisUtterance(cleanText);
+                    msg.lang = speechLangMap[selectedLang] || 'en-IN';
+                    msg.rate = 1.05;
+                    window.speechSynthesis.speak(msg);
+
+                    ajaxTtsControls.style.display = 'flex';
+                    window.playAjaxAudio = function () {
+                        window.speechSynthesis.cancel();
+                        window.speechSynthesis.speak(msg);
+                    };
+                    window.stopAjaxAudio = function () {
+                        window.speechSynthesis.cancel();
+                    };
+                } else {
+                    ajaxTtsControls.style.display = 'none';
+                }
+
+                textInput.value = '';
+                if (window.myKeyboard) {
+                    window.myKeyboard.clearInput();
+                }
+                resetInactivityTimer();
+            })
+            .catch(err => {
+                aiThinking.style.display = 'none';
+                ajaxAnswerText.textContent = 'Something went wrong. Please try again.';
+                geminiBadge.style.display = 'none';
+                dbBadge.style.display = 'none';
+                ajaxResponseBox.style.display = 'block';
+                console.error('AIRA fetch error:', err);
+            });
+        }
+
+        displayVideo.addEventListener('ended', () => {
+            if (videoOverlay.style.display === 'flex') {
+                displayVideo.currentTime = 0;
+                displayVideo.play().catch(() => {});
+            }
+        });
+
+        displayVideo.addEventListener('error', function () {
+            const videoContainer = document.querySelector('.video-container');
+            if (!videoContainer) return;
+            displayVideo.style.display = 'none';
+            if (!videoContainer.querySelector('.video-error-msg')) {
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'video-error-msg';
+                errorMsg.style.cssText = 'color: white; text-align: center; padding: 32px;';
+                errorMsg.innerHTML = '<h3>Video Not Available</h3><p>Could not load the video file.</p>';
+                videoContainer.appendChild(errorMsg);
+            }
+        });
+    </script>
+    <script src="{% static 'vendor/simple-keyboard/index.js' %}"></script>
+    <script src="{% static 'vendor/simple-keyboard-layouts/index.js' %}"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            if (!window.SimpleKeyboard) return;
+            const Keyboard = window.SimpleKeyboard.default;
+            const KeyboardLayouts = window.SimpleKeyboardLayouts.default;
+            const layouts = new KeyboardLayouts();
+            let keyboard;
+
+            const mlLayout = {
+                layout: {
+                    default: [
+                        "ൊ ള െ ർ ത പ ഡ ഞ മ ന വ ല സ , . /",
+                        "ാ ി ീ ു ൂ ൃ െ േ ൈ ൊ ോ ൌ ്",
+                        "അ ആ ഇ ഈ ഉ ഊ ഋ എ ഏ ഐ ഒ ഓ ഔ",
+                        "ക ഖ ഗ ഘ ങ ച ഛ ജ ഝ ഞ ട ഠ ഡ ഢ ണ",
+                        "ത ഥ ദ ധ ന പ ഫ ബ ഭ മ യ ര ല വ ശ ഷ സ ഹ ള ഴ റ",
+                        "{bksp} {space} {enter}"
+                    ]
+                }
+            };
+
+            const taLayout = {
+                layout: {
+                    default: [
+                        "ா ி ீ ு ூ ெ ே ை ொ ோ ௌ ்",
+                        "அ ஆ இ ஈ உ ஊ எ ஏ ஐ ஒ ஓ ஔ",
+                        "க ங ச ஞ ட ண த ந ப ம ய ர",
+                        "ல வ ழ ள ற ன ஜ ஷ ஸ ஹ க்ஷ ஸ்ரீ",
+                        "{bksp} {space} {enter}"
+                    ]
+                }
+            };
+
+            function initKeyboard(lang) {
+                let layoutConfig;
+                if (lang === "ml") layoutConfig = mlLayout;
+                else if (lang === "ta") layoutConfig = taLayout;
+                else if (lang === "hi") layoutConfig = layouts.get("hindi") || layouts.get("english");
+                else layoutConfig = layouts.get("english");
+
+                if (keyboard) {
+                    keyboard.setOptions({ layout: layoutConfig.layout });
+                } else {
+                    keyboard = new Keyboard({
+                        onChange: input => { document.getElementById("userQuery").value = input; },
+                        onKeyPress: button => { if (button === "{enter}") document.getElementById("sendBtn").click(); },
+                        layout: layoutConfig.layout,
+                        display: {
+                            "{bksp}": "⌫",
+                            "{enter}": "↵",
+                            "{space}": "Space",
+                            "{shift}": "⇧"
+                        }
+                    });
+                    window.myKeyboard = keyboard;
+                }
+            }
+
+            document.getElementById("kbdBtn").addEventListener("click", () => {
+                const kb = document.getElementById("keyboardContainer");
+                kb.style.display = kb.style.display === "none" ? "block" : "none";
+                if (!keyboard) initKeyboard(document.getElementById("langSelect").value);
+            });
+
+            document.getElementById("langSelect").addEventListener("change", (e) => {
+                const kb = document.getElementById("keyboardContainer");
+                if (keyboard || kb.style.display === "block") {
+                    initKeyboard(e.target.value);
+                }
+            });
+
+            document.getElementById("userQuery").addEventListener("input", (e) => {
+                if (keyboard) keyboard.setInput(e.target.value);
+            });
+        });
+    </script>
+    <script src="{% static 'js/particles.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} - AIRA Admin</title>
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/aira-dark.css' %}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="ai-orb"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-robot"></i></div>
+                <div>
+                    <h1>AIRA</h1>
+                    <p>AI Reception Assistant — Admin Dashboard</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'home' %}" class="btn btn-secondary"><i class="fas fa-home"></i> Admin Home</a>
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-small"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </header>
+
+        <a href="{% url back_url %}" class="back-btn"><i class="fas fa-arrow-left"></i> Back</a>
+
+        <div class="form-container">
+            <div class="form-header">
+                <h2>{{ title }}</h2>
+                <p>Upload an Excel (.xlsx) or CSV file. Rows are saved to MySQL.</p>
+            </div>
+
+            {% if error_message %}
+            <div class="alert-error"><i class="fas fa-exclamation-circle"></i><span>{{ error_message }}</span></div>
+            {% endif %}
+            {% if result %}
+            <div class="alert-success"><i class="fas fa-check-circle"></i><span>{{ result }}</span></div>
+            {% endif %}
+
+            <p style="margin-bottom: 8px;"><strong>Required columns (first row):</strong> {{ columns }}</p>
+            <p style="margin-bottom: 20px; font-size: 0.9rem;">{{ hint }}</p>
+
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="file">Excel or CSV file</label>
+                    <input type="file" id="file" name="file" accept=".xlsx,.csv" required>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-upload"></i> Upload</button>
+                    <a href="{% url template_url %}" class="btn btn-secondary"><i class="fas fa-download"></i> Download template</a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="{% static 'js/particles.js' %}"></script>
+</body>
+</html>

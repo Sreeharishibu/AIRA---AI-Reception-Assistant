@@ -1,0 +1,139 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Content - AIRA Admin</title>
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/aira-dark.css' %}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="ai-orb"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h1>AIRA</h1>
+                    <p>AI Reception Assistant — Admin Dashboard</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Admin Home
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+
+        <div class="page-header">
+            <div class="page-title">
+                <i class="fas fa-desktop"></i>
+                <span>Display Content Manager</span>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'edit_placement_summary' %}" class="btn btn-secondary">
+                    <i class="fas fa-briefcase"></i> Placement Summary
+                </a>
+                <a href="{% url 'query_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-comments"></i> Query List
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-upload"></i> Upload Announcements / Placement Images</h3>
+            <p>Select a category and upload one or more images. These appear on the Announcements and Placement pages.</p>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select name="category" id="category" required>
+                        <option value="">-- Select Category --</option>
+                        <option value="ANNOUNCEMENT">Announcements</option>
+                        <option value="PLACEMENT">Placement</option>
+                    </select>
+                    <div class="hint">Choose where these images belong.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="title">Title / Short Description (optional)</label>
+                    <input type="text" id="title" name="title" placeholder="e.g., Placement Drive 2026">
+                    <div class="hint">Shown as caption in the image slideshow and used for AI context.</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="images">Upload Images</label>
+                    <input type="file" id="images" name="images" accept="image/*" multiple required>
+                    <div class="hint">You can select multiple images at once.</div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-upload"></i> Upload Details
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-bullhorn"></i> Announcement Images</h3>
+            {% if announcement_images %}
+            <div class="image-grid">
+                {% for img in announcement_images %}
+                <div class="image-card">
+                    <img src="{{ img.image.url }}" alt="{{ img.title|default:'Announcement image' }}">
+                    <div class="image-meta">
+                        <span class="image-title">{{ img.title|default:"(No title)" }}</span>
+                        <form method="POST" action="{% url 'delete_detail_image' img.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-danger btn-small">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="image-empty">No announcement images uploaded yet.</p>
+            {% endif %}
+        </div>
+
+        <div class="card">
+            <h3><i class="fas fa-briefcase"></i> Placement Images</h3>
+            {% if placement_images %}
+            <div class="image-grid">
+                {% for img in placement_images %}
+                <div class="image-card">
+                    <img src="{{ img.image.url }}" alt="{{ img.title|default:'Placement image' }}">
+                    <div class="image-meta">
+                        <span class="image-title">{{ img.title|default:"(No title)" }}</span>
+                        <form method="POST" action="{% url 'delete_detail_image' img.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="btn-danger btn-small">
+                                <i class="fas fa-trash"></i> Remove
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="image-empty">No placement images uploaded yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <script src="{% static 'js/particles.js' %}"></script>
+</body>
+</html>

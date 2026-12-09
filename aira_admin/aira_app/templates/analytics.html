@@ -1,0 +1,262 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AIRA Analytics - Admin</title>
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <script src="{% static 'vendor/chartjs/chart.umd.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'css/aira-dark.css' %}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="ai-orb"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h1>AIRA</h1>
+                    <p>AI Reception Assistant — Admin Analytics</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Admin Home
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+
+        <div class="page-header">
+            <div class="page-title">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics Dashboard</span>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'query_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-list"></i> Query Management
+                </a>
+                <a href="{% url 'analytics' %}" class="btn btn-outline">
+                    <i class="fas fa-sync-alt"></i> Reset Filters
+                </a>
+            </div>
+        </div>
+
+        <form method="get" class="filters-card">
+            <div class="filters-row">
+                <div class="filter-group">
+                    <label for="start_date">From Date</label>
+                    <input type="date" id="start_date" name="start_date" value="{{ start_date }}" max="{% now 'Y-m-d' %}">
+                </div>
+                <div class="filter-group">
+                    <label for="end_date">To Date</label>
+                    <input type="date" id="end_date" name="end_date" value="{{ end_date }}" max="{% now 'Y-m-d' %}">
+                </div>
+                <div class="filter-group">
+                    <label for="status">Match Status</label>
+                    <select id="status" name="status">
+                        <option value="all" {% if status == 'all' %}selected{% endif %}>All</option>
+                        <option value="matched" {% if status == 'matched' %}selected{% endif %}>Matched Only</option>
+                        <option value="unmatched" {% if status == 'unmatched' %}selected{% endif %}>Unmatched / AI Only</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label for="period">Time Granularity</label>
+                    <select id="period" name="period">
+                        <option value="daily" {% if period == 'daily' %}selected{% endif %}>Daily</option>
+                        <option value="weekly" {% if period == 'weekly' %}selected{% endif %}>Weekly</option>
+                        <option value="monthly" {% if period == 'monthly' %}selected{% endif %}>Monthly</option>
+                    </select>
+                </div>
+                <div class="filter-group" style="flex: 0 0 auto;">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-filter"></i> Apply Filters
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Total Queries</div>
+                <div class="stat-value">{{ total_queries }}</div>
+                <div class="stat-sub">In current filter range</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Matched Knowledge Base</div>
+                <div class="stat-value" style="color: var(--accent-emerald);">{{ matched_count }}</div>
+                <div class="stat-sub">Mapped directly to curated/DB entries</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">AI / Unmatched Queries</div>
+                <div class="stat-value" style="color: var(--accent-violet);">{{ unmatched_count }}</div>
+                <div class="stat-sub">Handled via LLM or unmatched fallback</div>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-title">
+                    <i class="fas fa-star"></i>
+                    <span>Most Frequently Asked Queries</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="topQueriesChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-title">
+                    <i class="fas fa-history"></i>
+                    <span>User Interaction Trends ({{ period|title }})</span>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="logs-card">
+            <div class="logs-title">
+                <i class="fas fa-clock"></i>
+                <span>Recent Interactions (Last 20)</span>
+            </div>
+            <div class="logs-table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Time</th>
+                            <th>User Query</th>
+                            <th>Matched Query</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for log in recent_logs %}
+                        <tr>
+                            <td style="white-space: nowrap;">{{ log.timestamp }}</td>
+                            <td>{{ log.user_query }}</td>
+                            <td>{{ log.matched_query|default:"—" }}</td>
+                            <td>
+                                {% if log.matched %}
+                                <span class="tag tag-matched">
+                                    <i class="fas fa-check-circle"></i> Matched
+                                </span>
+                                {% else %}
+                                <span class="tag tag-unmatched">
+                                    <i class="fas fa-sparkles"></i> AI / Unmatched
+                                </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4">
+                                <div class="empty-state">
+                                    <i class="fas fa-chart-area"></i>
+                                    <p>No logs available for the selected filters.</p>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const topQueriesLabels = {{ top_queries_labels_json|safe }};
+        const topQueriesCounts = {{ top_queries_counts_json|safe }};
+        const timeLabels = {{ time_labels_json|safe }};
+        const timeCounts = {{ time_counts_json|safe }};
+
+        const gridColor = 'rgba(148, 163, 184, 0.12)';
+        const textColor = '#94a3b8';
+
+        if (typeof Chart !== 'undefined') {
+            const tqCtx = document.getElementById('topQueriesChart').getContext('2d');
+            new Chart(tqCtx, {
+                type: 'bar',
+                data: {
+                    labels: topQueriesLabels,
+                    datasets: [{
+                        label: 'Query Count',
+                        data: topQueriesCounts,
+                        backgroundColor: 'rgba(34, 211, 238, 0.45)',
+                        borderColor: '#22d3ee',
+                        borderWidth: 1.5,
+                        borderRadius: 8,
+                        hoverBackgroundColor: 'rgba(56, 189, 248, 0.8)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: textColor } }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: textColor, maxRotation: 35, minRotation: 0, font: { size: 11 } },
+                            grid: { color: gridColor }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: textColor, precision: 0 },
+                            grid: { color: gridColor }
+                        }
+                    }
+                }
+            });
+
+            const trCtx = document.getElementById('trendChart').getContext('2d');
+            new Chart(trCtx, {
+                type: 'line',
+                data: {
+                    labels: timeLabels,
+                    datasets: [{
+                        label: 'Interactions',
+                        data: timeCounts,
+                        tension: 0.35,
+                        fill: true,
+                        backgroundColor: 'rgba(99, 102, 241, 0.16)',
+                        borderColor: '#818cf8',
+                        borderWidth: 2.5,
+                        pointRadius: 4,
+                        pointBackgroundColor: '#22d3ee',
+                        pointBorderColor: '#060913',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { labels: { color: textColor } }
+                    },
+                    scales: {
+                        x: {
+                            ticks: { color: textColor, autoSkip: true, maxTicksLimit: 10 },
+                            grid: { color: gridColor }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: textColor, precision: 0 },
+                            grid: { color: gridColor }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+    <script src="{% static 'js/particles.js' %}"></script>
+</body>
+</html>

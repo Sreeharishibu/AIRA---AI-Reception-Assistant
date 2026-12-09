@@ -1,0 +1,165 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - AIRA Admin</title>
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/aira-dark.css' %}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="ai-orb"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h1>AIRA</h1>
+                    <p>AI Reception Assistant — Admin Console</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'userhome' %}" class="btn btn-secondary">
+                    <i class="fas fa-comments"></i> Aira Chat
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+
+        <div class="welcome-section">
+            <div class="badge badge-purple" style="margin-bottom: 14px;">
+                <i class="fas fa-shield-alt"></i> Admin System // Authorized Access
+            </div>
+            <h2 style="font-size: 2.1rem; margin-bottom: 8px;">Welcome to AIRA Admin</h2>
+            <p style="max-width: 620px;">Manage curated Q&amp;A pairs, college PDF knowledge, campus inventory, announcements, placement highlights, and interaction analytics.</p>
+        </div>
+
+        <div class="mini-stats-bar" aria-label="System status">
+            <div class="mini-stat">
+                <div>
+                    <div class="mini-stat-label">Database</div>
+                    <div class="mini-stat-val" style="font-size: 1.15rem;">{{ system.database }}</div>
+                </div>
+                <i class="fas fa-database" style="font-size: 1.4rem; color: {% if system.database == 'MySQL' %}var(--accent-emerald){% else %}var(--accent-amber){% endif %};"></i>
+            </div>
+            <div class="mini-stat">
+                <div>
+                    <div class="mini-stat-label">ChromaDB chunks</div>
+                    <div class="mini-stat-val" style="font-size: 1.15rem;">{% if system.vector_ok %}{{ system.vector_chunks }}{% else %}Unavailable{% endif %}</div>
+                </div>
+                <i class="fas fa-project-diagram" style="font-size: 1.4rem; color: {% if system.vector_ok %}var(--accent-emerald){% else %}var(--accent-rose){% endif %};"></i>
+            </div>
+            <div class="mini-stat">
+                <div>
+                    <div class="mini-stat-label">Groq LLM</div>
+                    <div class="mini-stat-val" style="font-size: 1.15rem;">{% if system.llm_ready %}{{ system.llm_model }}{% else %}No API key{% endif %}</div>
+                </div>
+                <i class="fas fa-bolt" style="font-size: 1.4rem; color: {% if system.llm_ready %}var(--accent-emerald){% else %}var(--accent-rose){% endif %};"></i>
+            </div>
+        </div>
+
+        <div class="mini-stats-bar">
+            <div class="mini-stat">
+                <div>
+                    <div class="mini-stat-label">Stored Q&amp;As</div>
+                    <div class="mini-stat-val">{{ stats.queries_count }}</div>
+                </div>
+                <i class="fas fa-comments" style="font-size: 1.4rem; color: var(--accent-cyan);"></i>
+            </div>
+            <div class="mini-stat">
+                <div>
+                    <div class="mini-stat-label">PDF Documents</div>
+                    <div class="mini-stat-val">{{ stats.documents_count }}</div>
+                </div>
+                <i class="fas fa-file-pdf" style="font-size: 1.4rem; color: var(--accent-violet);"></i>
+            </div>
+            <div class="mini-stat">
+                <div>
+                    <div class="mini-stat-label">Inventory Items</div>
+                    <div class="mini-stat-val">{{ stats.inventory_count }}</div>
+                </div>
+                <i class="fas fa-boxes" style="font-size: 1.4rem; color: var(--accent-emerald);"></i>
+            </div>
+            <div class="mini-stat">
+                <div>
+                    <div class="mini-stat-label">Display Media</div>
+                    <div class="mini-stat-val">{{ stats.images_count }}</div>
+                </div>
+                <i class="fas fa-images" style="font-size: 1.4rem; color: var(--accent-amber);"></i>
+            </div>
+            <div class="mini-stat">
+                <div>
+                    <div class="mini-stat-label">Logged Queries</div>
+                    <div class="mini-stat-val">{{ stats.logs_count }}</div>
+                </div>
+                <i class="fas fa-chart-line" style="font-size: 1.4rem; color: var(--accent-sky);"></i>
+            </div>
+        </div>
+
+        <div class="dashboard-menu">
+            <div class="menu-card">
+                <div class="menu-icon"><i class="fas fa-comments"></i></div>
+                <div>
+                    <h3>Query Management</h3>
+                    <p>Add, edit, and manage curated chatbot responses to student queries.</p>
+                </div>
+                <a href="{% url 'query_list' %}" class="btn">Manage Queries</a>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-icon"><i class="fas fa-chart-bar"></i></div>
+                <div>
+                    <h3>Analytics</h3>
+                    <p>Explore interaction trends, match rates, and top student questions.</p>
+                </div>
+                <a href="{% url 'analytics' %}" class="btn">View Analytics</a>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-icon"><i class="fas fa-desktop"></i></div>
+                <div>
+                    <h3>Display Content</h3>
+                    <p>Upload and manage announcement banners and placement gallery visuals.</p>
+                </div>
+                <a href="{% url 'add_details' %}" class="btn">Manage Content</a>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-icon"><i class="fas fa-file-pdf"></i></div>
+                <div>
+                    <h3>Document Knowledge</h3>
+                    <p>Upload college PDFs (syllabus, handbooks) to train the RAG vector store.</p>
+                </div>
+                <a href="{% url 'document_list' %}" class="btn">Manage PDFs</a>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-icon"><i class="fas fa-boxes"></i></div>
+                <div>
+                    <h3>Inventory Management</h3>
+                    <p>Track stationery, electronics, lab equipment, and store locations.</p>
+                </div>
+                <a href="{% url 'inventory_view' %}" class="btn">Manage Inventory</a>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-icon"><i class="fas fa-briefcase"></i></div>
+                <div>
+                    <h3>Placement Summary</h3>
+                    <p>Update total offers, highest &amp; average packages, and top recruiters.</p>
+                </div>
+                <a href="{% url 'edit_placement_summary' %}" class="btn">Edit Placements</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/particles.js' %}"></script>
+</body>
+</html>

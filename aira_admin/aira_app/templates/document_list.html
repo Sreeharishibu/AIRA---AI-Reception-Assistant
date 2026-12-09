@@ -1,0 +1,170 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Management - AIRA Admin</title>
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <script src="{% static 'vendor/sweetalert2/sweetalert2.all.min.js' %}"></script>
+    <link rel="stylesheet" href="{% static 'css/aira-dark.css' %}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="ai-orb"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h1>AIRA</h1>
+                    <p>AI Reception Assistant — Admin Dashboard</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Admin Home
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+
+        <div class="page-header">
+            <div class="page-title">
+                <i class="fas fa-file-pdf"></i>
+                <span>Document Knowledge (RAG)</span>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'add_document' %}" class="btn btn-primary">
+                    <i class="fas fa-upload"></i> Upload Document
+                </a>
+                <a href="{% url 'query_list' %}" class="btn btn-secondary">
+                    <i class="fas fa-comments"></i> Queries
+                </a>
+            </div>
+        </div>
+
+        <div class="search-container">
+            <form method="get" class="search-bar">
+                <div class="search-input-wrapper">
+                    <i class="fas fa-search"></i>
+                    <input
+                        type="text"
+                        name="search"
+                        class="search-input"
+                        placeholder="Search documents by title or filename..."
+                        value="{{ search|default_if_none:'' }}"
+                    >
+                    <button type="submit" class="btn btn-small">Search</button>
+                </div>
+
+                {% if search %}
+                <a href="{% url 'document_list' %}" class="clear-search">Clear (show all)</a>
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Document Title</th>
+                        <th>PDF File</th>
+                        <th>Status (ChromaDB)</th>
+                        <th class="actions-cell">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for doc in documents %}
+                    <tr>
+                        <td>#{{ doc.id }}</td>
+                        <td class="query-cell" style="font-weight: 600; color: var(--text-main);">{{ doc.title }}</td>
+                        <td class="response-cell">{{ doc.pdf_file.name }}</td>
+                        <td>
+                            {% if doc.status == 'indexed' %}
+                            <span class="badge badge-success"><i class="fas fa-check"></i> Indexed &middot; {{ doc.chunk_count }} chunks</span>
+                            {% elif doc.status == 'pending' or doc.status == 'processing' %}
+                            <span class="badge badge-warning"><i class="fas fa-spinner fa-spin"></i> Processing...</span>
+                            {% elif doc.status == 'no_text' %}
+                            <span class="badge badge-warning" title="{{ doc.status_message }}"><i class="fas fa-eye-slash"></i> No readable text</span>
+                            {% else %}
+                            <span class="badge badge-danger" title="{{ doc.status_message }}"><i class="fas fa-exclamation-triangle"></i> Failed</span>
+                            {% endif %}
+                            {% if doc.status_message and doc.status != 'processing' and doc.status != 'pending' %}
+                            <div style="font-size: 0.78rem; color: var(--text-muted); margin-top: 6px; max-width: 320px;">{{ doc.status_message }}</div>
+                            {% endif %}
+                        </td>
+                        <td class="actions-cell">
+                            <div class="action-buttons">
+                                <form method="POST" action="{% url 'reprocess_document' doc.id %}" style="display: inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="edit-btn" title="Re-extract &amp; index PDF">
+                                        <i class="fas fa-sync-alt"></i> Re-index
+                                    </button>
+                                </form>
+                                <button type="button" class="delete-btn" onclick="deleteDoc({{ doc.id }})">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5">
+                            <div class="empty-state">
+                                <i class="fas fa-file-pdf"></i>
+                                <p>No PDF documents found.</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        {% if busy %}setTimeout(function () { window.location.reload(); }, 4000);{% endif %}
+        function deleteDoc(docId) {
+            const submitDelete = () => {
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `/documents/delete/${docId}/`;
+
+                const csrfToken = document.createElement('input');
+                csrfToken.type = 'hidden';
+                csrfToken.name = 'csrfmiddlewaretoken';
+                csrfToken.value = '{{ csrf_token }}';
+                form.appendChild(csrfToken);
+
+                document.body.appendChild(form);
+                form.submit();
+            };
+
+            if (typeof Swal !== 'undefined') {
+                Swal.fire({
+                    title: 'Delete this document?',
+                    text: "This removes the PDF and its vector embeddings.",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#f43f5e',
+                    cancelButtonColor: '#38bdf8',
+                    confirmButtonText: 'Yes, delete it',
+                    cancelButtonText: 'Cancel'
+                }).then((result) => {
+                    if (result.isConfirmed) submitDelete();
+                });
+            } else if (confirm('Delete this document?')) {
+                submitDelete();
+            }
+        }
+    </script>
+    <script src="{% static 'js/particles.js' %}"></script>
+</body>
+</html>

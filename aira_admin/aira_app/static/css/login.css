@@ -1,0 +1,313 @@
+/* AIRA login — loaded after aira-dark.css. All rules are scoped to .auth-* so nothing leaks. */
+body.login-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-shell {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 920px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border-accent);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  overflow: hidden;
+}
+
+/* Grid children may shrink below their content width (prevents clipping on phones) */
+.auth-brand,
+.auth-panel,
+.auth-form {
+  min-width: 0;
+}
+
+/* ── Brand panel: everything is centred on one vertical axis ── */
+.auth-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 48px 36px;
+  text-align: center;
+  background: linear-gradient(155deg, rgba(6, 182, 212, 0.13), rgba(99, 102, 241, 0.13));
+  border-right: 1px solid var(--border-subtle);
+}
+
+.auth-logo {
+  display: block;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 4px;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 24px rgba(34, 211, 238, 0.32));
+}
+
+.auth-brand h1 {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+
+.auth-tagline {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+}
+
+.auth-points {
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+  width: 100%;
+  max-width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+
+.auth-points li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.auth-points svg {
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  padding: 8px;
+  border-radius: 10px;
+  color: var(--accent-cyan);
+  background: rgba(34, 211, 238, 0.12);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+}
+
+/* ── Form panel ── */
+.auth-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 42px;
+  background: rgba(9, 14, 28, 0.9);
+}
+
+.auth-form h2 {
+  margin: 0 0 6px;
+  font-size: 1.7rem;
+}
+
+.auth-form .auth-sub {
+  margin: 0 0 24px;
+  font-size: 0.92rem;
+}
+
+.field {
+  display: block;
+  margin-bottom: 18px;
+}
+
+.field-label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Icon, input and eye button are flex siblings, so they can never drift apart */
+.field-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 52px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-input);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field-box:focus-within {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+}
+
+.field-icon {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  color: var(--text-dim);
+  transition: color 0.2s ease;
+}
+
+.field-box:focus-within .field-icon {
+  color: var(--accent-cyan);
+}
+
+.field-box input[type="text"],
+.field-box input[type="password"] {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-main);
+  font-size: 0.98rem;
+}
+
+.field-box input:focus {
+  border: 0;
+  box-shadow: none;
+}
+
+.field-box input:-webkit-autofill,
+.field-box input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #080d1a inset;
+  -webkit-text-fill-color: var(--text-main);
+}
+
+.reveal-btn {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-dim);
+  cursor: pointer;
+}
+
+.reveal-btn:hover,
+.reveal-btn:focus-visible {
+  color: var(--accent-cyan);
+  background: rgba(34, 211, 238, 0.1);
+  outline: none;
+}
+
+.reveal-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.auth-error {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(244, 63, 94, 0.14);
+  border: 1px solid rgba(244, 63, 94, 0.4);
+  color: #fda4af;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.auth-error svg {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+}
+
+.auth-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  height: 52px;
+  margin-top: 6px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--grad-primary);
+  box-shadow: var(--shadow-btn);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.auth-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(34, 211, 238, 0.42);
+}
+
+.auth-submit:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 2px;
+}
+
+/* The surrounding .field-box already draws the focus ring */
+.field-box input:focus,
+.field-box input:focus-visible {
+  outline: none;
+}
+
+/* ── Tablets and phones: the form comes first, brand becomes a compact header ── */
+@media (max-width: 768px) {
+  body.login-page {
+    align-items: flex-start;
+    padding: 16px;
+  }
+
+  .auth-shell {
+    grid-template-columns: minmax(0, 1fr);
+    margin: auto 0;
+  }
+
+  .auth-panel {
+    order: 1;
+    padding: 28px 22px 32px;
+  }
+
+  .auth-brand {
+    order: 0;
+    padding: 28px 22px 20px;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .auth-logo {
+    width: 84px;
+    height: 84px;
+  }
+
+  .auth-points {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-submit,
+  .field-box,
+  .field-icon {
+    transition: none;
+  }
+}

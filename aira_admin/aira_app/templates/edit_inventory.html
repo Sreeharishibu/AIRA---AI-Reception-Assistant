@@ -1,0 +1,98 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Inventory Item - AIRA Admin</title>
+    <link rel="stylesheet" href="{% static 'vendor/fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'css/aira-dark.css' %}">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="ai-orb"></div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div>
+                    <h1>AIRA</h1>
+                    <p>AI Reception Assistant — Admin Dashboard</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <a href="{% url 'home' %}" class="btn btn-secondary">
+                    <i class="fas fa-home"></i> Admin Home
+                </a>
+                <a href="{% url 'logout' %}" class="btn btn-danger btn-small">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </a>
+            </div>
+        </header>
+
+        <a href="{% url 'inventory_view' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i> Back to Inventory
+        </a>
+
+        <div class="form-container">
+            <div class="form-header">
+                <h2><i class="fas fa-edit" style="color: var(--accent-cyan); margin-right: 10px;"></i>Edit Inventory Item</h2>
+                <p>Update stock count, category, or storage location</p>
+            </div>
+
+            <div class="query-info">
+                Editing Item ID: <span class="query-id">#{{ item.id }}</span>
+            </div>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-row">
+                    <label for="name">Item Name</label>
+                    <input type="text" id="name" name="name" value="{{ item.name }}" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="category">Category</label>
+                    <select id="category" name="category">
+                        <option value="STATIONERY" {% if item.category == "STATIONERY" %}selected{% endif %}>Stationery</option>
+                        <option value="ELECTRONICS" {% if item.category == "ELECTRONICS" %}selected{% endif %}>Electronics</option>
+                        <option value="LAB" {% if item.category == "LAB" %}selected{% endif %}>Lab Equipment</option>
+                        <option value="FURNITURE" {% if item.category == "FURNITURE" %}selected{% endif %}>Furniture</option>
+                        <option value="OTHER" {% if item.category == "OTHER" %}selected{% endif %}>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <label for="quantity">Quantity</label>
+                    <input type="number" id="quantity" name="quantity" min="0" value="{{ item.quantity }}">
+                </div>
+
+                <div class="form-row">
+                    <label for="location">Location (optional)</label>
+                    <input type="text" id="location" name="location" value="{{ item.location }}">
+                </div>
+
+                <div class="form-row">
+                    <label for="notes">Notes (optional)</label>
+                    <textarea id="notes" name="notes">{{ item.notes }}</textarea>
+                </div>
+
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Update Item
+                    </button>
+                    <a href="{% url 'inventory_view' %}" class="btn btn-secondary">
+                        <i class="fas fa-times"></i> Cancel
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{% static 'js/particles.js' %}"></script>
+</body>
+</html>
